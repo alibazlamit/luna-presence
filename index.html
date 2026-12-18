@@ -31,6 +31,9 @@ header p{margin:0;color:#a9c9b6;font-size:16px;max-width:760px;line-height:1.5}
 .ti b{font-size:42px;font-weight:700;letter-spacing:-.5px}
 .ti span{display:flex;align-items:center;gap:12px;font-size:16px}
 .ti i{font-style:normal;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:12px;background:rgba(0,0,0,.22);font-weight:600}
+.per{position:absolute;left:0;right:0;top:160px;height:72px}
+.per svg{position:absolute}
+.per .p1{left:74px;top:16px;opacity:.85}.per .p2{left:158px;top:0;filter:drop-shadow(0 0 14px rgba(255,225,77,.45))}.per .p3{left:268px;top:24px;opacity:.85}
 .tx{position:absolute;left:24px;right:24px;top:360px;text-align:center}
 .tx b{display:block;font-size:22px;margin-bottom:8px}
 .tx span{font-size:15px;line-height:1.45;color:#e4f3ea}
@@ -70,20 +73,20 @@ header p{margin:0;color:#a9c9b6;font-size:16px;max-width:760px;line-height:1.5}
 @keyframes spk{from{transform:rotate(var(--a)) translateX(0) scale(1.2);opacity:1}70%{opacity:1}to{transform:rotate(var(--a)) translateX(var(--r)) scale(.3);opacity:0}}
 
 /* A: peek from the edge */
-.A .pk{position:absolute;right:-8px;top:100px;width:116px;transition:transform .75s cubic-bezier(.34,1.56,.64,1)}
+.A .pk{position:absolute;right:-8px;top:46px;width:116px;transition:transform .75s cubic-bezier(.34,1.56,.64,1)}
 .A.off .pk{transform:translate(54px,0) rotate(-24deg)}
 .A.on .pk{transform:translate(0,0) rotate(-5deg)}
 .A .bob{animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .A.off .wig{animation:wig 5s ease-in-out infinite}
 @keyframes wig{0%,70%,100%{transform:translateX(0)}78%,88%{transform:translateX(-14px)}}
-.A .glow{position:absolute;right:-70px;top:40px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,140,.35) 0%,rgba(255,230,140,0) 65%);transition:opacity .6s;opacity:0}
+.A .glow{position:absolute;right:-70px;top:-14px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,140,.35) 0%,rgba(255,230,140,0) 65%);transition:opacity .6s;opacity:0}
 .A.on .glow{opacity:1}
-.A .bub{left:16px;right:122px;top:96px;border-radius:24px 24px 6px 24px;transform-origin:100% 70%;transition:transform .5s cubic-bezier(.34,1.56,.64,1) .18s,opacity .3s .18s}
+.A .bub{left:16px;right:122px;top:48px;border-radius:24px 24px 6px 24px;transform-origin:100% 70%;transition:transform .5s cubic-bezier(.34,1.56,.64,1) .18s,opacity .3s .18s}
 .A.off .bub{transform:scale(.4) translateX(40px);opacity:0;pointer-events:none}
 
 /* B: firefly */
-.B .fly{position:absolute;left:22px;top:92px;width:110px;height:104px;animation:drift 7s ease-in-out infinite}
+.B .fly{position:absolute;left:22px;top:44px;width:110px;height:104px;animation:drift 7s ease-in-out infinite}
 @keyframes drift{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-8px)}50%{transform:translate(10px,4px)}75%{transform:translate(3px,9px)}}
 .B .orb{position:absolute;left:33px;top:30px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fbffe6 0%,#e6ff9c 40%,#a6e06a 100%);display:flex;align-items:center;justify-content:center;gap:7px;animation:pulse 2.4s ease-in-out infinite;transition:transform .45s ease-in,opacity .45s}
 .B .orb i{width:6px;height:8px;border-radius:3px;background:#1b4a2e;animation:blink 4s infinite}
@@ -95,12 +98,12 @@ header p{margin:0;color:#a9c9b6;font-size:16px;max-width:760px;line-height:1.5}
 .B .shock{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:2px solid rgba(230,255,160,.8);opacity:0}
 .B.on .shock{animation:shock .9s ease-out forwards}
 @keyframes shock{from{transform:scale(.2);opacity:.9}to{transform:scale(3.2);opacity:0}}
-.B .bub{left:146px;right:14px;top:96px;border-radius:6px 24px 24px 24px;border-color:rgba(214,255,140,.3);transform-origin:0 40%;transition:transform .5s cubic-bezier(.34,1.56,.64,1) .35s,opacity .3s .35s}
+.B .bub{left:146px;right:14px;top:48px;border-radius:6px 24px 24px 24px;border-color:rgba(214,255,140,.3);transform-origin:0 40%;transition:transform .5s cubic-bezier(.34,1.56,.64,1) .35s,opacity .3s .35s}
 .B.off .bub{transform:scale(.3);opacity:0;pointer-events:none}
 
 /* C: vine */
-.C .drop{position:absolute;left:300px;top:0;transition:transform .9s cubic-bezier(.34,1.45,.6,1)}
-.C.off .drop{transform:translateY(-92px)}
+.C .drop{position:absolute;left:300px;top:-62px;transition:transform .9s cubic-bezier(.34,1.45,.6,1)}
+.C.off .drop{transform:translateY(-44px)}
 .C .sw{position:absolute;left:0;top:0;transform-origin:0 0}
 .C.off .sw{animation:sway 4.5s ease-in-out infinite}
 .C.on .sw{animation:swing 2.8s ease-out forwards}
@@ -108,10 +111,10 @@ header p{margin:0;color:#a9c9b6;font-size:16px;max-width:760px;line-height:1.5}
 @keyframes swing{0%{transform:rotate(16deg)}18%{transform:rotate(-11deg)}36%{transform:rotate(7deg)}54%{transform:rotate(-4deg)}72%{transform:rotate(2deg)}100%{transform:rotate(0)}}
 .C .vine{position:absolute;left:-20px;top:-110px;overflow:visible}
 .C .tap{left:-52px;top:112px;width:104px;transform:rotate(6deg);filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
-.C .lf{position:absolute;top:40px;width:14px;height:8px;border-radius:0 8px 0 8px;background:#5cc27d;opacity:0}
+.C .lf{position:absolute;top:10px;width:14px;height:8px;border-radius:0 8px 0 8px;background:#5cc27d;opacity:0}
 .C.on .lf{animation:lf 1.6s ease-in forwards}
 @keyframes lf{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--x),150px) rotate(220deg);opacity:0}}
-.C .bub{left:14px;right:146px;top:106px;border-radius:24px 6px 24px 24px;transform-origin:100% 30%;transition:transform .5s cubic-bezier(.34,1.56,.64,1) .55s,opacity .3s .55s}
+.C .bub{left:14px;right:146px;top:52px;border-radius:24px 6px 24px 24px;transform-origin:100% 30%;transition:transform .5s cubic-bezier(.34,1.56,.64,1) .55s,opacity .3s .55s}
 .C.off .bub{transform:scale(.3) rotate(8deg);opacity:0;pointer-events:none}
 
 /* D: one Luna in the dock */
@@ -140,7 +143,7 @@ body.snap *{transition:none!important}
 const IMG={head:'luna-head.png',hair:'luna-hair.png',lt:'leaf-top.png',lb:'leaf-bottom-left.png'};
 let uid=0;
 function luna(talk){const u=++uid;return `<div class="luna${talk?' talk':''}"><svg viewBox="0 -10 619 571" role="img" aria-label="Luna"><defs><clipPath id="e0_${u}"><circle cx="155" cy="285" r="57"/></clipPath><clipPath id="e1_${u}"><circle cx="355" cy="248" r="67"/></clipPath></defs><image href="${IMG.hair}" x="180" y="0" width="200" height="110"/><image href="${IMG.head}" width="619" height="561"/><ellipse cx="103" cy="372" rx="31" ry="20" fill="#ff98cd"/><ellipse cx="428" cy="350" rx="34" ry="21" fill="#ff98cd"/><g class="lu-eye"><circle cx="155" cy="285" r="57" fill="#fff"/><g clip-path="url(#e0_${u})"><g class="lu-pu"><circle cx="168" cy="273" r="44" fill="#003870"/><circle cx="155" cy="255" r="9" fill="#fff"/></g></g></g><g class="lu-eye"><circle cx="355" cy="248" r="67" fill="#fff"/><g clip-path="url(#e1_${u})"><g class="lu-pu"><circle cx="375" cy="232" r="47.5" fill="#003870"/><circle cx="361" cy="213" r="9.5" fill="#fff"/></g></g></g><g class="lu-mouth" transform="translate(205 378) rotate(-7)"><g class="lu-m"><path d="M6 4 Q70 22 134 4 Q140 4 138 14 C130 66 104 90 70 90 C36 90 10 66 2 14 Q0 4 6 4Z" fill="#003870"/><ellipse cx="70" cy="76" rx="34" ry="17" fill="#ff98cd"/></g></g><path class="lu-smile" d="M196 390 C226 440 324 455 349 371" stroke="#003870" stroke-width="12" stroke-linecap="round" fill="none"/></svg></div>`}
-function screen(dock){return `<div class="scr"><img class="lb" src="${IMG.lb}" alt=""><img class="lt" src="${IMG.lt}" alt="">
+function screen(dock){return `<div class="scr"><img class="lb" src="${IMG.lb}" alt=""><img class="lt" src="${IMG.lt}" alt=""><div class="per" aria-hidden="true"><svg class="p1" width="46" height="46" viewBox="0 0 46 46"><g stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round"><path d="M23 2v6M23 38v6M2 23h6M38 23h6M8 8l4 4M34 34l4 4M38 8l-4 4M12 34l-4 4"/></g><circle cx="23" cy="23" r="12" fill="#ffe14d"/><circle cx="19" cy="21" r="1.5" fill="#3b2a00"/><circle cx="27" cy="21" r="1.5" fill="#3b2a00"/><path d="M18.5 26q4.5 4 9 0" stroke="#3b2a00" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><svg class="p2" width="74" height="70" viewBox="0 0 74 70"><path d="M30 4A32 32 0 1 0 62 52 27 27 0 0 1 30 4Z" fill="#ffe14d"/><path d="M14 33q4 3 8 0M26 40q4 3 8 0" stroke="#3b2a00" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M21 48q4 3 8 0" stroke="#3b2a00" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M52 6l2 5 5 .5-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3 5-.5Z" fill="#ffe14d"/><path d="M64 22l1.4 3.4 3.6.3-2.8 2.2 1 3.5-3.2-2-3.2 2 1-3.5-2.8-2.2 3.6-.3Z" fill="#ffe14d"/><path d="M48 30l1.2 3 3.2.3-2.4 1.9.9 3.1-2.9-1.8-2.9 1.8.9-3.1-2.4-1.9 3.2-.3Z" fill="#ffe14d"/></svg><svg class="p3" width="56" height="34" viewBox="0 0 56 34"><g stroke="#ffe14d" stroke-width="2.2" stroke-linecap="round"><path d="M28 2v5M8 10l4 4M48 10l-4 4M2 28h5M49 28h5"/></g><path d="M10 32a18 18 0 0 1 36 0Z" fill="#ffe14d"/><path d="M20 23q3 2 6 0M30 23q3 2 6 0" stroke="#3b2a00" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="28.5" rx="2.4" ry="2.8" fill="#e0607e"/></svg></div>
 <div class="ti"><b>Abends</b><span>bis 23:00 Uhr<i><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.8"><rect x="1.5" y="1.5" width="15" height="15" rx="4"/><path d="M7 5.5v7l5.5-3.5Z"/></svg>Anleitung</i></span></div>
 <div class="tx"><b>Langeweile am Abend?</b><span>Zeit für eine Aktivität! Lass dich von uns überraschen oder wähle selbst aus.</span></div>
 <div class="sur"><svg width="26" height="22" viewBox="0 0 26 22"><rect x="1" y="7" width="24" height="14" rx="3" fill="#8a5a2b"/><path d="M1 9c0-6 4-8 12-8s12 2 12 8Z" fill="#a8733d"/><rect x="10" y="8" width="6" height="7" rx="1.5" fill="#ffcf24"/></svg>Überrasch mich!</div>
@@ -151,7 +154,7 @@ function bubble(text,ringColor,extra){return `<div class="bub"><span>${text}</sp
 function sparks(n,cols,r0,step){let s='';for(let i=0;i<n;i++)s+=`<span style="--a:${i*360/n+7}deg;--r:${r0+(i%3)*step}px;background:${cols[i%cols.length]};box-shadow:0 0 10px ${cols[i%cols.length]};animation-delay:${(i%2)*.05}s"></span>`;return s}
 const C=[
 {k:'A',name:'A · Luna peeks in',tag:'',desc:'She peeks in from the right edge and blinks. Every few seconds she sneaks a little further in. When she talks she bounces in, a warm glow comes up and the bubble pops out next to her.',delay:1400,
- html:()=>screen(true)+`<div class="glow"></div><div class="fx" style="right:58px;top:150px">${sparks(8,['#ffe58a'],70,10)}</div>${bubble('Psst! Ich hab eine Idee für heute Abend. Tipp auf mich.','#6fd89a')}<button class="tap pk" type="button" aria-label="Tap Luna" data-speak><div class="wig"><div class="bob">${luna(true)}</div></div></button>`},
+ html:()=>screen(true)+`<div class="glow"></div><div class="fx" style="right:58px;top:96px">${sparks(8,['#ffe58a'],70,10)}</div>${bubble('Psst! Ich hab eine Idee für heute Abend. Tipp auf mich.','#6fd89a')}<button class="tap pk" type="button" aria-label="Tap Luna" data-speak><div class="wig"><div class="bob">${luna(true)}</div></div></button>`},
 {k:'B',name:'B · Firefly Luna',tag:'my pick',desc:'Quiet, she is only a small glowing firefly with two blinking eyes, floating at the top. When she talks it bursts like the onboarding firework and Luna pops out of it.',delay:2200,
  html:()=>screen(true)+`<div class="fly"><button class="tap" style="inset:0" type="button" aria-label="Tap Luna" data-speak><div class="orb"><i></i><i></i></div><div class="lun">${luna(true)}</div></button><div class="fx" style="left:55px;top:52px"><span class="shock"></span>${sparks(14,['#ffe58a','#d6ff8c','#ff98cd','#9fe7ff'],70,22)}</div></div>${bubble('Da bin ich! Lust auf ein kleines Abend-Abenteuer?','#d6ff8c')}`},
 {k:'C',name:'C · Luna on a vine',tag:'',desc:'She hangs from a vine at the top, swaying gently. When she talks she drops down, swings to a stop and a few leaves fall.',delay:1800,
