@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Luna at the top: 4 ideas</title>
+<title>Luna at the top</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -130,12 +130,25 @@ header p{margin:0;color:#a9c9b6;font-size:16px;max-width:760px;line-height:1.5}
 .D .tail{position:absolute;right:54px;bottom:-8px;width:16px;height:16px;background:rgba(8,38,24,.82);border-right:1px solid rgba(111,216,154,.35);border-bottom:1px solid rgba(111,216,154,.35);transform:rotate(45deg)}
 
 body.snap *{transition:none!important}
+/* E: chosen. A's peek, B's position */
+.E .pk{position:absolute;left:-8px;top:46px;width:116px;transition:transform .75s cubic-bezier(.34,1.56,.64,1)}
+.E.off .pk{transform:translate(-54px,0) rotate(24deg)}
+.E.on .pk{transform:translate(0,0) rotate(5deg)}
+.E .bob{animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.E.off .wig{animation:wigl 5s ease-in-out infinite}
+@keyframes wigl{0%,70%,100%{transform:translateX(0)}78%,88%{transform:translateX(14px)}}
+.E .glow{position:absolute;left:-70px;top:-14px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,140,.35) 0%,rgba(255,230,140,0) 65%);transition:opacity .6s;opacity:0}
+.E.on .glow{opacity:1}
+.E .bub{left:122px;right:14px;top:48px;border-radius:6px 24px 24px 24px;transform-origin:0 40%;transition:transform .5s cubic-bezier(.34,1.56,.64,1) .18s,opacity .3s .18s}
+.E.off .bub{transform:scale(.4) translateX(-40px);opacity:0;pointer-events:none}
+.tag.go{background:#6fd89a}
+
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fx span,.up,.lf,.shock{display:none}}
 </style>
 </head>
 <body>
 <header>
-<h1>Luna at the top: 4 ideas</h1>
+<h1>Luna at the top</h1>
 <p>Each phone plays by itself: Luna is quiet, then she says something, and the bubble closes after 7 seconds (the ring around the X counts down) or when you tap the X. Tap Luna to make her speak again.</p>
 </header>
 <main class="grid" id="grid"></main>
@@ -153,9 +166,11 @@ function screen(dock){return `<div class="scr"><img class="lb" src="${IMG.lb}" a
 function bubble(text,ringColor,extra){return `<div class="bub"><span>${text}</span>${extra||''}<button class="x" type="button" aria-label="Close" data-hush><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="rgba(255,255,255,.08)"/><path d="M11 11l8 8M19 11l-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><svg width="30" height="30" viewBox="0 0 30 30"><circle class="ring" cx="15" cy="15" r="13" fill="none" stroke="${ringColor}" stroke-width="2.4" transform="rotate(-90 15 15)"/></svg></button></div>`}
 function sparks(n,cols,r0,step){let s='';for(let i=0;i<n;i++)s+=`<span style="--a:${i*360/n+7}deg;--r:${r0+(i%3)*step}px;background:${cols[i%cols.length]};box-shadow:0 0 10px ${cols[i%cols.length]};animation-delay:${(i%2)*.05}s"></span>`;return s}
 const C=[
+{k:'E',name:'E · Chosen: A in the spot of B',tag:'chosen',go:1,desc:'Ermin and Chris picked this: Luna sits top left and peeks in from the left edge, sneaking in a bit every few seconds. When she talks she bounces in with a warm glow and the bubble opens to her right.',delay:1000,
+ html:()=>screen(true)+`<div class="glow"></div><div class="fx" style="left:58px;top:96px">${sparks(8,['#ffe58a'],70,10)}</div>${bubble('Psst! Ich hab eine Idee für heute Abend. Tipp auf mich.','#6fd89a')}<button class="tap pk" type="button" aria-label="Tap Luna" data-speak><div class="wig"><div class="bob">${luna(true)}</div></div></button>`},
 {k:'A',name:'A · Luna peeks in',tag:'',desc:'She peeks in from the right edge and blinks. Every few seconds she sneaks a little further in. When she talks she bounces in, a warm glow comes up and the bubble pops out next to her.',delay:1400,
  html:()=>screen(true)+`<div class="glow"></div><div class="fx" style="right:58px;top:96px">${sparks(8,['#ffe58a'],70,10)}</div>${bubble('Psst! Ich hab eine Idee für heute Abend. Tipp auf mich.','#6fd89a')}<button class="tap pk" type="button" aria-label="Tap Luna" data-speak><div class="wig"><div class="bob">${luna(true)}</div></div></button>`},
-{k:'B',name:'B · Firefly Luna',tag:'my pick',desc:'Quiet, she is only a small glowing firefly with two blinking eyes, floating at the top. When she talks it bursts like the onboarding firework and Luna pops out of it.',delay:2200,
+{k:'B',name:'B · Firefly Luna',tag:'',desc:'Quiet, she is only a small glowing firefly with two blinking eyes, floating at the top. When she talks it bursts like the onboarding firework and Luna pops out of it.',delay:2200,
  html:()=>screen(true)+`<div class="fly"><button class="tap" style="inset:0" type="button" aria-label="Tap Luna" data-speak><div class="orb"><i></i><i></i></div><div class="lun">${luna(true)}</div></button><div class="fx" style="left:55px;top:52px"><span class="shock"></span>${sparks(14,['#ffe58a','#d6ff8c','#ff98cd','#9fe7ff'],70,22)}</div></div>${bubble('Da bin ich! Lust auf ein kleines Abend-Abenteuer?','#d6ff8c')}`},
 {k:'C',name:'C · Luna on a vine',tag:'',desc:'She hangs from a vine at the top, swaying gently. When she talks she drops down, swings to a stop and a few leaves fall.',delay:1800,
  html:()=>screen(true)+`<div class="drop"><div class="sw"><svg class="vine" width="40" height="240" viewBox="0 0 40 240"><path d="M20 0 C8 30 32 55 20 85 C8 115 32 145 20 175 C14 195 22 215 20 232" stroke="#3e9b5c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M20 0 C8 30 32 55 20 85 C8 115 32 145 20 175 C14 195 22 215 20 232" stroke="#6fd89a" stroke-width="1.6" fill="none" opacity=".7"/><path d="M22 60 q16 -14 26 -4 q-12 14 -26 4Z" fill="#5cc27d"/><path d="M18 128 q-18 -12 -28 0 q14 12 28 0Z" fill="#4fae6e"/><path d="M22 190 q14 -10 22 -2 q-10 10 -22 2Z" fill="#5cc27d"/></svg><button class="tap" type="button" aria-label="Tap Luna" data-speak>${luna(true)}</button></div></div>${[[268,-30,0],[312,24,.15],[286,-8,.3],[330,40,.45]].map(l=>`<span class="lf" style="left:${l[0]}px;--x:${l[1]}px;animation-delay:${l[2]}s"></span>`).join('')}${bubble('Huiii! Ich schwing mal vorbei. Was machen wir jetzt?','#6fd89a')}`},
@@ -166,7 +181,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const grid=document.getElementById('grid');
 C.forEach(c=>{
  const card=document.createElement('section');card.className='card';
- card.innerHTML=`<div class="holder"><div class="phone ${c.k} off">${c.html()}</div></div><div class="cap"><h2>${c.name}${c.tag?`<span class="tag">${c.tag}</span>`:''}</h2><p>${c.desc}</p><button type="button" data-speak>Let Luna talk</button></div>`;
+ card.innerHTML=`<div class="holder"><div class="phone ${c.k} off">${c.html()}</div></div><div class="cap"><h2>${c.name}${c.tag?`<span class="tag${c.go?' go':''}">${c.tag}</span>`:''}</h2><p>${c.desc}</p><button type="button" data-speak>Let Luna talk</button></div>`;
  grid.appendChild(card);
  const ph=card.querySelector('.phone');let t;
  const speak=()=>{clearTimeout(t);ph.classList.remove('on');ph.classList.add('off');void ph.offsetWidth;ph.classList.replace('off','on');t=setTimeout(hush,7000)};
@@ -175,7 +190,7 @@ C.forEach(c=>{
  card.querySelector('[data-hush]').addEventListener('click',e=>{e.stopPropagation();hush()});
  if(!RM&&location.hash!=='#snap')t=setTimeout(speak,c.delay);
 });
-function fit(){const w=innerWidth;const cols=w>=1700?4:w>=860?2:1;const s=Math.min(1,(Math.min(w,1760)-32-(cols-1)*32)/(cols*390));document.documentElement.style.setProperty('--s',s.toFixed(3))}
+function fit(){const w=innerWidth;const cols=w>=1700?3:w>=860?2:1;const s=Math.min(1,(Math.min(w,1760)-32-(cols-1)*32)/(cols*390));document.documentElement.style.setProperty('--s',s.toFixed(3))}
 fit();addEventListener('resize',fit);
 if(location.hash==='#snap'){document.body.classList.add('snap');document.querySelectorAll('.phone').forEach(p=>p.classList.replace('off','on'))}
 </script>
